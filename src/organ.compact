@@ -1,0 +1,43 @@
+// Private Organ Donor Registry - Beginner Version
+// SPDX-License-Identifier: Apache-2.0
+
+pragma language_version >= 0.20;
+
+import CompactStandardLibrary;
+
+// --------------------------------------------------
+// PUBLIC STATE
+// --------------------------------------------------
+
+// total registered donors count
+export ledger totalDonors: Counter;
+
+// public commitment registry (ZK commitment hash)
+export ledger donorCommitments: Map<Bytes<32>, Bool>;
+
+
+// --------------------------------------------------
+// TRANSITIONS
+// --------------------------------------------------
+
+
+// Register as donor using commitment hash
+// commitment = hash(private medical data)
+export circuit registerDonor(commitment: Bytes<32>): [] {
+
+  // store commitment as proof donor exists
+  donorCommitments.insert(commitment, true);
+
+  // increase donor counter
+  totalDonors.increment(1);
+}
+
+
+
+// Hospital verifies donor exists using commitment
+export circuit verifyDonor(commitment: Bytes<32>): Bool {
+
+  // returns true if donor exists
+  return donorCommitments.get(commitment);
+}
+
