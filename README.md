@@ -1,0 +1,1 @@
+Sample midnight project tried to compile smart contract
